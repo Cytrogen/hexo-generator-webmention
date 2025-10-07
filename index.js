@@ -1,16 +1,27 @@
+/* global hexo */
+'use strict';
+
 const { fetchAndInjectWebmentions } = require('./lib/webmention_fetcher');
 
+// Load plugin config with defaults
+hexo.config.webmention = Object.assign({
+  enable: true,
+  api_endpoint: 'https://webmention.io/api/mentions.jf2',
+  domain: null,
+  token: null,
+  per_page: 200
+}, hexo.config.webmention);
+
+const config = hexo.config.webmention;
+
+if (!config.enable) {
+  return;
+}
+
 hexo.extend.generator.register('webmention', async function (locals) {
-  const config = this.config.webmention || {};
-  
-  if (!config.enable) {
-    this.log.info('Webmention generator is disabled');
-    return;
-  }
-  
   if (!config.domain) {
     this.log.warn('Webmention domain is not configured. Please set webmention.domain in _config.yml');
-    return;
+    return [];
   }
   
   await fetchAndInjectWebmentions(this, config);
