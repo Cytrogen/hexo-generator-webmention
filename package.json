@@ -1,0 +1,8 @@
+{
+  "name": "hexo-generator-webmention",
+  "version": "1.0.0",
+  "description": "A Hexo generator plugin to fetch and inject Webmention data (via IFTTT Webhooks) into your site's template variables, allowing you to display comments, likes, and reposts from across the web.",
+  "main": "index.js",
+  "author": "Cytrogen",
+  "license": "MIT"
+}
