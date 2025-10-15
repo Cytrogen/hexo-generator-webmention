@@ -45,7 +45,7 @@ if (config.enable) {
     const mode = webmentionConfig.mode || 'static';
 
     // 从 hexo.locals 获取 webmention 数据
-    const allMentions = this.locals.get('all_webmentions') || [];
+    const allMentions = hexo.locals.get('all_webmentions') || [];
 
     // 文字截断函数
     const truncateContent = (content, maxLength = 200) => {
@@ -59,7 +59,7 @@ if (config.enable) {
     };
 
     if (!pageUrl) {
-      pageUrl = this.page.path || this.page.url || this.url;
+      pageUrl = this.page.path || this.url;
     }
 
     if (!pageUrl) {
